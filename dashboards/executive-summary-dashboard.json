@@ -1,0 +1,24 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0, "y": 0, "width": 24, "height": 2,
+      "properties": {
+        "markdown": "# Executive Cost Summary\n> High-level spend and budget status."
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 2, "width": 12, "height": 4,
+      "properties": {
+        "title": "Total Month-to-Date Spend",
+        "metrics": [
+          ["AWS/Billing", "EstimatedCharges", "Currency", "USD", { "stat": "Maximum", "period": 86400 }]
+        ],
+        "view": "singleValue",
+        "region": "us-east-1",
+        "sparkline": true
+      }
+    }
+  ]
+}
