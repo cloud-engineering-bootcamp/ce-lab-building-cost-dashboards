@@ -1,0 +1,52 @@
+{
+  "widgets": [
+    {
+      "type": "text", "x": 0, "y": 0, "width": 24, "height": 1,
+      "properties": { "markdown": "# Engineering Cost Dashboard\n**Account:** Production | **Region:** us-east-1" }
+    },
+    {
+      "type": "metric", "x": 0, "y": 1, "width": 12, "height": 6,
+      "properties": {
+        "title": "Monthly Estimated Charges (Total)",
+        "metrics": [["AWS/Billing", "EstimatedCharges", "Currency", "USD", { "stat": "Maximum", "period": 21600 }]],
+        "view": "timeSeries", "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric", "x": 12, "y": 1, "width": 12, "height": 6,
+      "properties": {
+        "title": "Current Month Spend",
+        "metrics": [["AWS/Billing", "EstimatedCharges", "Currency", "USD", { "stat": "Maximum", "period": 86400 }]],
+        "view": "singleValue", "region": "us-east-1", "sparkline": true
+      }
+    },
+    {
+      "type": "text", "x": 0, "y": 7, "width": 24, "height": 1,
+      "properties": { "markdown": "## Cost by Service" }
+    },
+    {
+      "type": "metric", "x": 0, "y": 8, "width": 8, "height": 5,
+      "properties": {
+        "title": "EC2 Charges",
+        "metrics": [["AWS/Billing", "EstimatedCharges", "ServiceName", "AmazonEC2", "Currency", "USD", { "stat": "Maximum", "period": 21600 }]],
+        "view": "timeSeries", "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric", "x": 8, "y": 8, "width": 8, "height": 5,
+      "properties": {
+        "title": "S3 Charges",
+        "metrics": [["AWS/Billing", "EstimatedCharges", "ServiceName", "AmazonS3", "Currency", "USD", { "stat": "Maximum", "period": 21600 }]],
+        "view": "timeSeries", "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric", "x": 16, "y": 8, "width": 8, "height": 5,
+      "properties": {
+        "title": "RDS Charges",
+        "metrics": [["AWS/Billing", "EstimatedCharges", "ServiceName", "AmazonRDS", "Currency", "USD", { "stat": "Maximum", "period": 21600 }]],
+        "view": "timeSeries", "region": "us-east-1"
+      }
+    }
+  ]
+}
